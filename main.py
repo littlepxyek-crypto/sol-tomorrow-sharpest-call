@@ -46,6 +46,10 @@ def main() -> int:
     target = os.path.join(output_dir(), "entry.txt")
     with open(target, "w", encoding="utf-8") as fh:
         fh.write(text + "\n")
+    written = open(target, encoding="utf-8").read().rstrip("\n")
+    if written != text:
+        print("verify failed: file content differs", file=sys.stderr)
+        return 1
     print(f"wrote {target} ({len(text)} chars)")
     return 0
 
